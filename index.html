@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Coach</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#14213d;--mute:#5b6478;--paper:#f6f8fb;--card:#fff;--line:#dde3ee;--teal:#0f766e;--tealbg:#e3f4f1;--sig:#f2b705;--bad:#b42318;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.3rem;margin:0 0 12px}
+p.lead{color:var(--mute);max-width:56ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pro{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.pro:hover{border-color:var(--teal)}
+.pro:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.pro .ic{font-size:1.5rem}
+.pro b{font-weight:600}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 22px}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px}
+.q .tag{display:inline-block;background:var(--tealbg);color:var(--teal);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:600;margin-bottom:10px}
+.q .tag.core{background:#fdf3cc;color:#7a5a00}
+.q h2{font-size:1.4rem;line-height:1.3}
+.hint{color:var(--mute);font-size:.95rem;border-left:3px solid var(--sig);padding-left:12px;margin:12px 0}
+textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:var(--r);padding:12px;font:inherit;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button.btn{background:var(--ink);color:#fff;border:0;border-radius:var(--r);padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+button.btn:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:var(--r);padding:10px 16px;font:inherit;cursor:pointer}
+.fb{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.score{font-size:2.4rem;font-weight:800;line-height:1}
+.score small{font-size:1rem;color:var(--mute);font-weight:400}
+ul.chk{list-style:none;padding:0;margin:12px 0}
+ul.chk li{padding:6px 0 6px 28px;position:relative}
+ul.chk li::before{position:absolute;left:0;font-weight:800}
+ul.chk li.ok::before{content:"✓";color:var(--teal)}
+ul.chk li.no::before{content:"–";color:var(--bad)}
+.sum{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px}
+.sumrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sumrow:last-child{border:0}
+.link{background:none;border:0;color:var(--teal);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+main{max-width:1080px;padding-top:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 -20px 36px;padding:14px 20px;background:var(--ink);color:#fff}
+.brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.brand i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sig);margin-right:8px}
+.top nav{display:flex;gap:6px}
+.top nav button{background:none;border:1.5px solid #ffffff40;color:#fff;border-radius:99px;padding:7px 16px;font:inherit;font-size:.92rem;cursor:pointer}
+.top nav button.on{background:var(--sig);border-color:var(--sig);color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:var(--r);font:inherit;background:#fff}
+.drop{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;border:2px dashed var(--teal);background:var(--tealbg);border-radius:var(--r);padding:34px 16px;cursor:pointer}
+.drop.over{background:#c9ebe6}.drop span{color:var(--mute);font-size:.92rem}
+details{margin-top:14px}summary{cursor:pointer;color:var(--teal)}
+.err{color:var(--bad)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips span{background:var(--tealbg);color:var(--teal);border-radius:99px;padding:4px 12px;font-weight:600;font-size:.9rem}
+.chips button.ghost{padding:5px 12px;font-size:.88rem}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.raw{background:#eef1f6;border-radius:var(--r);padding:14px;font:12.5px/1.5 ui-monospace,monospace;white-space:pre-wrap;max-height:640px;overflow:auto;margin:0}
+.paper{background:#fff;border:1px solid var(--line);box-shadow:0 8px 30px #14213d14;border-radius:4px;padding:28px;position:relative;font-size:14px;max-height:640px;overflow:auto}
+.paper h3{margin:0;font-size:1.5rem}.paper h4{margin:16px 0 4px;border-bottom:2px solid var(--teal);padding-bottom:2px;color:var(--teal);font-size:.95rem}
+.paper .ct{color:var(--mute);font-size:.88rem}.paper ul{margin:4px 0;padding-left:18px}.paper p{margin:4px 0}
+.paper .job{margin-bottom:10px}.paper .job span{float:right;color:var(--mute);font-size:.85rem}.paper em{color:var(--teal);font-size:.85rem}
+.paper .ph{position:absolute;right:28px;top:28px;width:70px;height:90px;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:.75rem}
+.gap{padding:12px 0;border-top:1px solid var(--line)}.say{background:#fdf3cc;border-radius:var(--r);padding:10px 14px;margin:6px 0}
+.go{background:var(--ink);color:#fff;border:0}.go .btn{background:var(--sig);color:var(--ink)}
+.pro.match{border-color:var(--teal);background:var(--tealbg)}
+@media print{body *{visibility:hidden}#cvout,#cvout *{visibility:visible}#cvout{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none;max-height:none;overflow:visible}}
+.rq{border-top:1px solid var(--line);padding:16px 0}.tg{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.82rem;font-weight:600}
+.tg.ok{background:var(--tealbg);color:var(--teal)}.tg.mid{background:#fdf3cc;color:#7a5a00}.tg.bad{background:#fde7e4;color:var(--bad)}
+.ans{white-space:pre-wrap;background:#eef1f6;border-radius:var(--r);padding:10px 14px;margin:8px 0}
+@media print{body.pr-rep #report,body.pr-rep #report *{visibility:visible}body.pr-rep #report{position:absolute;left:0;top:0;width:100%}.rq{break-inside:avoid}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ---------- Content ----------
+const CORE = [
+ {q:"Tell me about yourself and why you left your previous country.",
+  hint:"Keep it to 60–90 seconds. Say what you did, what you can do now, and where you want to work. Mention the move briefly and factually, then return to your skills.",
+  kw:["experience","years","skills","now","looking","work","moved","experienced"],core:"story"},
+ {q:"There is a gap on your CV. Can you explain it?",
+  hint:"Name the gap plainly (relocation, asylum process, language courses, family). Then say what you did in that time and what you are ready for now. No apologies.",
+  kw:["language","course","learned","studied","volunteer","during","now","ready"],core:"gap"}
+];
+const PROS = {
+ nurse:{label:"Nurse",ic:"🩺",qs:[
+  {q:"A patient's condition suddenly worsens during your shift. What do you do?",hint:"Assess, escalate, document. Name who you call.",kw:["assess","vital","doctor","escalate","document","monitor","calm","patient"]},
+  {q:"How do you handle a patient or family member who is angry or afraid?",hint:"Listening first, then explaining clearly.",kw:["listen","explain","empathy","calm","respect","family","patient"]},
+  {q:"How do you make sure medication is given safely?",hint:"Name the checks you use.",kw:["check","dose","allergy","identity","double","record","protocol","safety"]}]},
+ teacher:{label:"Teacher",ic:"🍎",qs:[
+  {q:"How would you manage a class where students are at very different levels?",hint:"Differentiation, small groups, clear goals.",kw:["differentiate","group","level","support","goals","assessment","each student"]},
+  {q:"A student keeps disrupting the lesson. What do you do?",hint:"Calm response, find the cause, involve parents when needed.",kw:["calm","private","cause","parents","rules","respect","consistent"]},
+  {q:"How do you measure whether your students are learning?",hint:"Mix of quick checks, tests and feedback.",kw:["assess","feedback","test","progress","observe","goals","adjust"]}]},
+ civil:{label:"Civil engineer",ic:"🏗️",qs:[
+  {q:"Describe a project where you managed a tight deadline or budget.",hint:"Give scale: size, budget, team, result.",kw:["project","budget","deadline","team","schedule","risk","delivered"]},
+  {q:"How do you make sure a design meets safety codes and standards?",hint:"Name standards, checks and reviews.",kw:["code","standard","calculation","review","safety","inspection","load"]},
+  {q:"A site problem contradicts the drawings. What is your first step?",hint:"Stop, verify, inform, document, fix.",kw:["verify","stop","engineer","document","solution","client","safety"]}]},
+ software:{label:"Software engineer",ic:"💻",qs:[
+  {q:"Tell me about a technical problem you solved that you are proud of.",hint:"Problem, your approach, your result with numbers.",kw:["bug","performance","design","tested","deployed","users","improved","code"]},
+  {q:"How do you review code or handle disagreement in a team?",hint:"Be specific and respectful.",kw:["review","feedback","team","discuss","tests","standards","agree"]},
+  {q:"How do you keep quality high when deadlines are tight?",hint:"Prioritise, test, communicate trade-offs.",kw:["priorit","test","scope","automate","communicate","trade","release"]}]},
+ doctor:{label:"Doctor",ic:"⚕️",qs:[
+  {q:"Walk me through how you approach a patient with unclear symptoms.",hint:"History, examination, differential, tests, follow-up.",kw:["history","examine","differential","test","diagnos","follow","patient"]},
+  {q:"How do you deliver difficult news to a patient?",hint:"Setting, clear language, space for questions, support.",kw:["clear","empathy","listen","questions","support","family","honest"]},
+  {q:"Tell me about a clinical mistake or near miss and what you learned.",hint:"Own it, fix it, change the process.",kw:["error","reported","learned","process","patient","safety","team"]}]},
+ electrician:{label:"Electrician",ic:"⚡",qs:[
+  {q:"How do you make sure an installation is safe before switching it on?",hint:"Isolation, testing, standards, sign-off.",kw:["isolate","test","earth","standard","inspect","safety","certificate"]},
+  {q:"You find faulty work by a previous electrician. What do you do?",hint:"Make it safe, document, tell the client.",kw:["safe","document","client","report","fix","regulation","photo"]},
+  {q:"How do you read plans and plan a job?",hint:"Drawings, materials, order of work, coordination.",kw:["drawing","plan","materials","schedule","coordinate","measure","tools"]}]},
+ accountant:{label:"Accountant",ic:"📊",qs:[
+  {q:"How do you make sure the books are accurate at month end?",hint:"Reconciliations, checks, deadlines.",kw:["reconcil","check","accrual","review","deadline","report","audit"]},
+  {q:"Tell me about a time you found an error or irregularity.",hint:"What you saw, what you did, the result.",kw:["found","error","investigate","report","corrected","control","manager"]},
+  {q:"How do you explain financial results to non-finance colleagues?",hint:"Plain words, key numbers, what it means.",kw:["simple","explain","key","trend","decision","chart","summary"]}]},
+ chef:{label:"Chef / cook",ic:"🍳",qs:[
+  {q:"How do you keep food safe and hygienic in a busy kitchen?",hint:"Temperatures, storage, cleaning, labelling.",kw:["hygiene","temperature","storage","clean","allerg","label","standard"]},
+  {q:"It is Friday night, orders pile up and a cook is missing. What do you do?",hint:"Prioritise, communicate, stay calm.",kw:["prioritise","communicate","calm","team","organise","tickets","station"]},
+  {q:"How do you reduce waste and control food cost?",hint:"Portioning, stock rotation, menu planning.",kw:["waste","portion","stock","cost","menu","order","fresh"]}]},
+ driver:{label:"Driver / logistics",ic:"🚚",qs:[
+  {q:"How do you plan a route and stay on schedule?",hint:"Planning, traffic, communication.",kw:["route","plan","traffic","schedule","deliver","communicate","time"]},
+  {q:"You have an accident or a damaged load. What do you do?",hint:"Safety first, report, document.",kw:["safe","report","photo","document","police","company","insurance"]},
+  {q:"How do you follow driving-time and safety rules?",hint:"Rest times, vehicle checks, load securing.",kw:["rest","check","rules","log","secure","inspect","tachograph"]}]},
+ pharmacist:{label:"Pharmacist",ic:"💊",qs:[
+  {q:"A patient asks for a medicine that interacts with another they take. What do you do?",hint:"Check, advise, contact the prescriber if needed.",kw:["interaction","check","advise","doctor","alternative","patient","record"]},
+  {q:"How do you explain medication instructions to someone who struggles to understand?",hint:"Simple words, teach-back, written notes.",kw:["simple","explain","repeat","written","confirm","patient","language"]},
+  {q:"How do you handle a prescription you think is wrong?",hint:"Verify, contact prescriber, document.",kw:["verify","contact","prescriber","dose","document","safety","patient"]}]},
+ care:{label:"Care worker",ic:"🤝",qs:[
+  {q:"How do you support a person with dignity while helping with personal care?",hint:"Consent, privacy, choice.",kw:["dignity","privacy","consent","respect","choice","explain","comfortable"]},
+  {q:"A resident refuses help they need. How do you respond?",hint:"Listen, offer options, inform the team.",kw:["listen","respect","offer","team","report","calm","choice"]},
+  {q:"How do you handle a long, emotionally tiring shift?",hint:"Teamwork, boundaries, handover.",kw:["team","handover","support","break","boundaries","calm","communicate"]}]},
+ sales:{label:"Sales / retail",ic:"🛍️",qs:[
+  {q:"A customer is unhappy with a product. How do you respond?",hint:"Listen, solve, follow up.",kw:["listen","apologise","solution","refund","follow","customer","calm"]},
+  {q:"Tell me about a time you beat a sales target.",hint:"Give the target and the result in numbers.",kw:["target","percent","customers","achieved","increase","upsell","result"]},
+  {q:"How do you build trust with a new customer?",hint:"Questions, honesty, reliability.",kw:["ask","trust","needs","honest","recommend","follow","relationship"]}]},
+ construction:{label:"Construction worker",ic:"🧱",qs:[
+  {q:"How do you stay safe and keep your team safe on site?",hint:"PPE, hazards, speaking up.",kw:["ppe","hazard","safety","report","helmet","inspect","team"]},
+  {q:"You are given a task you have never done. What do you do?",hint:"Ask, learn, check, then do.",kw:["ask","learn","check","instructions","careful","supervisor","safe"]},
+  {q:"How do you work with other trades on the same site?",hint:"Communication, order of work, respect.",kw:["communicate","coordinate","schedule","respect","plan","space","team"]}]}
+};
+const COACH_LINES = {
+ story:"Good answers sound like: “I am a [role] with [N] years’ experience in [area]. I moved here in [year] and am now looking for a role where I can [value].”",
+ gap:"Good answers sound like: “Between [year] and [year] I [moved / completed language courses / volunteered]. Since then I have [achievement], and I am ready to start.”"
+};
+const HEDGE=/\b(sorry|just|maybe|i think|i guess|kind of|sort of|not sure|unfortunately|i can't|i cannot)\b/gi;
+const STAR={Situation:/\b(when|at my|in my|during|once|situation|project|there was)\b/i,Task:/\b(task|my job|responsible|had to|needed to|goal|asked to)\b/i,Action:/\b(i (did|made|decided|checked|called|started|asked|led|organised|organized|solved|fixed|explained|told|used|wrote|built|worked|spoke))\b/i,Result:/\b(result|as a result|so that|resulted|outcome|improved|reduced|saved|achieved|learned|finally|successfully)\b/i};
+
+const QS={"nurse": "Why did you choose nursing?|How do you prioritise when several patients need you at once?|How do you prevent infection on your ward?|How do you hand over patients at shift change?|How do you care for a patient in pain who does not speak your language?|What would you do if a colleague skipped a safety check?|How do you support a dying patient and their family?|How do you document your care?|Tell me about a time you made a mistake with a patient.|How do you work with a doctor who disagrees with your assessment?|How do you keep your skills up to date?|How do you stay safe and alert on night shifts?|How do you care for an elderly patient with dementia?|What do you do if a patient refuses treatment?|How do you protect patient confidentiality?|Describe your experience with wound care and injections.|How would you help a newly admitted, anxious patient settle in?|How do you manage stress after a hard day?|What would you do if you saw signs of abuse in a patient?|Why do you want to work as a nurse in this country?", "teacher": "Why did you become a teacher?|How do you plan a lesson?|How do you keep students motivated?|How do you teach students who are learning in a second language?|How do you handle bullying?|How do you talk to parents about a struggling child?|How do you use technology in class?|How do you grade fairly?|Tell me about your best lesson.|Tell me about a lesson that failed and what you changed.|How do you support a student with learning difficulties?|How do you manage a noisy class?|How do you work with other teachers?|How do you build trust with new students?|How do you teach critical thinking?|What do you do if a student cheats?|How will you adapt to this country's curriculum?|How do you deal with a parent who disagrees with you?|How do you keep up with new teaching methods?|Why do you want to teach in this country?", "civil": "Describe a project you are proud of.|How do you read and check structural drawings?|How do you manage subcontractors?|How do you control project cost?|Which design software do you use?|How do you handle a client change in the middle of construction?|How do you assess risk on a site?|How do you check the quality of concrete and materials?|Tell me about a design mistake and how you fixed it.|How do you coordinate with architects and other engineers?|Which environmental rules do you consider?|How do you report progress to a client?|How do you supervise site workers?|How do you handle a delay caused by bad weather?|Explain a technical problem to a non-engineer.|How will you show your qualifications meet local standards?|What is your experience with surveying or geotechnical data?|How do you put safety before schedule?|How do you mentor junior engineers?|Why do you want to work as a civil engineer in this country?", "software": "Describe the architecture of a system you built.|How do you debug a problem in production?|How do you decide which technology to use?|How do you write tests?|How do you handle technical debt?|Tell me about a time you disagreed with a teammate.|How do you estimate work?|How do you secure an application?|How do you document your code?|What is your experience with version control and code review?|How do you fix slow performance?|Tell me about a project that failed.|How do you work with non-technical stakeholders?|How do you learn a new framework quickly?|Explain a technical concept to a beginner.|How do you handle urgent incidents or on-call duty?|What is your experience with databases?|How do you work in remote or agile teams?|How do you keep up with the field?|Why do you want to work in software in this country?", "doctor": "Why did you choose your specialty?|How do you decide when test results conflict?|How do you work in a multidisciplinary team?|How do you manage a patient who does not follow treatment?|How do you handle an emergency with limited resources?|How do you get informed consent?|How do you keep patient information private?|How do you handle a conflict with a nurse or colleague?|Tell me about a difficult diagnosis you made.|How do you manage long shifts and burnout?|How do you communicate through an interpreter?|How do you keep up with medical evidence?|How do you supervise junior doctors?|What would you do if a colleague seemed unsafe to treat patients?|How do you discuss end-of-life care?|How do you respond to a patient complaint?|How do you balance time and quality for each patient?|What is your experience with the local health system?|How do you manage uncertainty in diagnosis?|Why do you want to practise medicine in this country?", "electrician": "What types of installation have you worked on?|How do you troubleshoot a circuit that keeps tripping?|How do you size cables and protection?|How do you work safely at height or in tight spaces?|What is your experience with switchboards and distribution panels?|How do you test and document your work?|What do you do if a customer wants an unsafe shortcut?|Tell me about the hardest fault you found.|How do you work with other trades?|Which tools and test instruments do you use?|How do you keep up with changing regulations?|How do you manage your time across several jobs?|What is your experience with solar or EV chargers?|How do you train an apprentice?|What do you do if materials are missing?|How do you explain a repair to a customer?|How do you manage the risks of live equipment?|What is your experience with smart home or automation systems?|How will you show your foreign qualification meets local rules?|Why do you want to work as an electrician in this country?", "accountant": "Which accounting systems have you used?|How do you prepare a balance sheet and income statement?|How do you handle VAT or tax returns?|How do you manage accounts payable and receivable?|How do you meet tight reporting deadlines?|Tell me about a time you improved a process.|How do you detect fraud?|How do you prepare for an audit?|How do you stay up to date with accounting standards?|How do you work with sales or operations teams?|How do you keep payroll accurate?|How do you handle confidential financial data?|Explain a budget variance to a manager.|How do you use Excel for analysis?|What do you do if a manager pressures you to change numbers?|What is your experience with IFRS or other standards?|How do you forecast cash flow?|How do you mentor a junior accountant?|How will you adapt to local tax rules?|Why do you want to work in accounting in this country?", "chef": "Which cuisine are you strongest in?|How do you create or change a menu?|How do you manage allergens and special diets?|How do you train new kitchen staff?|How do you handle a complaint about a dish?|How do you run your station during a rush?|How do you keep standards when ingredients change?|How do you order and manage suppliers?|How do you control portion size?|Tell me about a kitchen emergency.|How do you keep the team motivated in long, hot shifts?|How do you work with the front of house?|How do you keep knives and equipment safe?|Which local ingredients or dishes would you like to learn?|How do you handle a conflict between cooks?|How do you plan prep for the day?|How do you respond to a failed hygiene inspection point?|How do you present a dish well?|How do you stay creative?|Why do you want to cook in this country?", "driver": "How many years have you driven, and which vehicles?|How do you inspect your vehicle before a trip?|How do you drive safely in snow or heavy rain?|How do you stay focused on a long trip?|How do you load and secure cargo?|How do you deal with delays at a customer?|Which documents do you carry and check?|How do you plan routes and stops?|Tell me about a difficult delivery.|What do you do if your vehicle breaks down?|How do you speak to customers on delivery?|What do you know about driver rest rules?|How do you handle fragile or dangerous goods?|How do you save fuel?|How do you stay calm with aggressive drivers?|What do you do after an accident or incident?|Which licences do you hold, and how are they recognised here?|How do you work alone for long periods?|How do you keep records of your work?|Why do you want to drive for a company in this country?", "pharmacist": "Why did you choose pharmacy?|How do you counsel a patient on a new prescription?|How do you check prescriptions for errors?|How do you manage stock and expiry dates?|How do you advise on over-the-counter medicines?|How do you handle controlled substances?|What do you do if a patient cannot afford their medication?|Tell me about a dispensing error you prevented.|How do you work with doctors and nurses?|How do you keep up with new drugs and guidelines?|How do you cope with a long queue under pressure?|How do you protect patient privacy?|How do you recognise adverse drug reactions?|How do you help patients who take many medicines?|How do you advise pregnant or elderly patients?|How do you explain generics versus brand names?|Which pharmacy software have you used?|How do you supervise assistants or technicians?|How will you get your foreign qualification recognised?|Why do you want to work as a pharmacist in this country?", "care": "Why do you want to work in care?|How do you help someone wash or dress with respect?|How do you handle a client with dementia who is confused or upset?|How do you prevent falls?|How do you support someone who is lonely?|How do you give medication reminders safely?|What do you do if a client suddenly feels unwell?|How do you record and report your care?|How do you work with a client's family?|Tell me about a difficult day and how you handled it.|How do you lift or move a person safely?|How do you handle a client who becomes aggressive?|How do you protect a client's money and belongings?|How do you help with meals and special diets?|How do you respect cultural or religious wishes?|How do you look after yourself emotionally?|What would you do if you saw a colleague treat a client badly?|How do you build trust with a new client?|How do you communicate with someone who does not speak your language?|Why do you want to do care work in this country?", "sales": "Why do you want to work in sales?|How do you greet and approach a customer?|How do you handle a customer who only wants to look?|How do you handle a refund or return?|How do you upsell without being pushy?|How do you learn about a new product quickly?|How do you deal with a long queue?|How do you handle cash and card payments safely?|Tell me about a difficult customer you won over.|How do you keep displays and the shop tidy?|How do you do stock checks?|How do you work with the team on busy days?|How do you serve customers in a new language?|How do you handle a rude customer?|How do you set and track sales goals?|What do you do if you suspect shoplifting?|How do you win back returning customers?|What do you know about customer service in this country?|How do you stay positive on slow days?|Why should we hire you for this shop?", "construction": "What construction work have you done?|Which tools and machines can you operate?|How do you read a simple plan or measurement?|How do you work safely at height?|How do you handle heavy lifting?|How do you work in cold, heat or rain?|Tell me about a time you found a safety problem.|How do you keep your work area clean?|How do you follow a supervisor's instructions?|What do you do if you disagree with an instruction?|How do you make sure your work is accurate?|How do you work with a team to meet a deadline?|What is your experience with concrete, bricklaying or carpentry?|Which certificates or safety cards do you hold?|What do you do if a tool or machine fails?|What do you do if someone is injured on site?|How do you learn a new method?|How do you communicate when your local language is still limited?|How do you manage your time across a long day?|Why do you want to work in construction in this country?"};
+// ---------- State ----------
+let state={view:"cv"};const ctx={country:"ch",pro:null,gap:{},a:null,text:"",err:""};
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+// ---------- Scoring ----------
+function evaluate(text,q,isCore){
+  const words=text.trim().split(/\s+/).filter(Boolean);
+  const n=words.length,low=text.toLowerCase();
+  const checks=[],tips=[];let pts=0;
+  const lenOk=n>=40&&n<=220;
+  if(lenOk){pts+=25;checks.push([1,`Good length (${n} words). Clear without rambling.`]);}
+  else if(n<40){checks.push([0,`Too short (${n} words). Aim for 40–200 words, about 30–90 seconds out loud.`]);}
+  else{pts+=12;checks.push([0,`Quite long (${n} words). Cut to the key points.`]);}
+  const hits=q.kw.filter(k=>low.includes(k.toLowerCase()));
+  const kpts=Math.min(30,Math.round(hits.length/Math.max(3,q.kw.length*0.5)*30));
+  pts+=kpts;
+  if(hits.length>=3)checks.push([1,`Uses role language: ${hits.slice(0,5).join(", ")}.`]);
+  else checks.push([0,`Add more role-specific words (for example: ${q.kw.filter(k=>!hits.includes(k)).slice(0,4).join(", ")}).`]);
+  const starHit=Object.entries(STAR).filter(([k,r])=>r.test(text)).map(([k])=>k);
+  pts+=starHit.length*6;
+  if(starHit.length>=3)checks.push([1,`Clear structure (${starHit.join(" → ")}).`]);
+  else checks.push([0,`Structure: try Situation → Task → Action → Result. Missing: ${Object.keys(STAR).filter(k=>!starHit.includes(k)).join(", ")}.`]);
+  const hasNum=/\d/.test(text);
+  if(hasNum){pts+=8;checks.push([1,"Includes numbers, which makes your claim believable."]);}
+  else checks.push([0,"Add one number: years, people, patients, budget, percent."]);
+  const hedges=(text.match(HEDGE)||[]);
+  if(hedges.length===0){pts+=13;checks.push([1,"Confident tone, no weak or apologetic phrases."]);}
+  else{pts+=Math.max(0,13-hedges.length*4);checks.push([0,`Confidence: replace “${[...new Set(hedges.map(h=>h.toLowerCase()))].slice(0,3).join("”, “")}” with direct statements.`]);}
+  if(isCore&&COACH_LINES[q.core])tips.push(COACH_LINES[q.core]);
+  if(isCore&&q.core==="gap"&&!/\b(now|ready|since|currently)\b/i.test(text))tips.push("End on the present: what you are ready to do now.");
+  return{score:Math.min(100,pts),checks,tips};
+}
+
+// ---------- Views ----------
+function shell(x){const v=state.view;return `<header class="top"><div class="brand"><i></i>Landed</div><nav><button data-view="cv" class="${v==="cv"?"on":""}">1 · CV Translator</button><button data-view="home" class="${v!=="cv"?"on":""}">2 · Interview Coach</button></nav></header>${x}`}
+function render(){
+  const v=state.view;
+  $("#app").innerHTML=shell(v==="cv"?cvView():v==="home"?home():v==="q"?question():summary());
+}
+function home(){
+  return `<h1>Practise the interview before the real one.</h1>
+  <p class="lead">Choose your profession. You get questions for that job, plus the two every newcomer hears: your story and your CV gap. After each answer you get specific feedback.</p>
+  ${ctx.pro?`<p class="lead">Matched from your CV: <b>${PROS[ctx.pro].label}</b>. You can change it.</p>`:""}<h2>Choose your profession</h2>
+  <div class="grid">${Object.entries(PROS).map(([k,p])=>`<button class="pro${k===ctx.pro?" match":""}" data-pro="${k}"><span class="ic" aria-hidden="true">${p.ic}</span><b>${p.label}</b></button>`).join("")}</div>`;
+}
+function question(){
+  const q=state.qs[state.i],tot=state.qs.length,p=PROS[state.pro];
+  const fb=state.fb;
+  return `<div class="meta"><span>${p.label} interview · ${CTY[ctx.country].n}</span><span>Question ${state.i+1} of ${tot}</span></div>
+  <div class="bar"><i style="width:${(state.i+(fb?1:0))/tot*100}%"></i></div>
+  <section class="q">
+   <span class="tag ${q.core?"core":""}">${q.core?"Everyone is asked this":p.label+" question"}</span>
+   <h2>${esc(q.q)}</h2>
+   <div class="hint">${esc(q.hint)}</div>
+   <textarea id="ans" aria-label="Your answer" placeholder="Type your answer as you would say it out loud." ${fb?"readonly":""}>${esc(state.answers[state.i]||"")}</textarea>
+   ${fb?`<div class="fb"><div class="score">${fb.score}<small> / 100</small></div>
+     <ul class="chk">${fb.checks.map(c=>`<li class="${c[0]?"ok":"no"}">${esc(c[1])}</li>`).join("")}</ul>
+     ${fb.tips.map(t=>`<p class="hint">${esc(t)}</p>`).join("")}
+     <div class="row"><button class="btn" id="next">${state.i+1<tot?"Next question":"See results"}</button><button class="ghost" id="retry">Rewrite this answer</button></div></div>`
+   :`<div class="row"><button class="btn" id="check">Get feedback</button><button class="ghost" id="skip">Skip</button><button class="link" id="home">Change profession</button></div>`}
+  </section>`;
+}
+const grade=f=>f.skipped?["Skipped","bad"]:f.score>=70?["Strong","ok"]:f.score>=50?["Fair","mid"]:["Needs work","bad"];
+const HAB=[["Add one number","Add a number (years, people, percent) to your examples."],["Structure:","Structure answers as Situation → Task → Action → Result."],["Confidence:","Replace hedging words like “just”, “maybe” and “sorry” with direct statements."],["Too short","Give fuller answers of 40 words or more."],["Add more role","Use more words from your profession."]];
+function stats(){const g={Strong:0,Fair:0,"Needs work":0,Skipped:0};state.fbs.forEach(f=>g[grade(f)[0]]++);return{g,avg:Math.round(state.scores.reduce((x,y)=>x+y,0)/state.scores.length)};}
+function transcript(){const {g,avg}=stats();return `INTERVIEW REPORT\n${PROS[state.pro].label} · ${CTY[ctx.country].n} · ${new Date().toLocaleDateString()}\nOverall: ${avg}/100\nStrong ${g.Strong} · Fair ${g.Fair} · Needs work ${g["Needs work"]} · Skipped ${g.Skipped}\n\n`+state.qs.map((q,i)=>{const f=state.fbs[i];return `Q${i+1}. ${q.q}\n[${grade(f)[0]} · ${f.score}/100]\nYour answer: ${state.answers[i]||"(skipped)"}\nFeedback:\n${f.checks.map(c=>(c[0]?"  + ":"  - ")+c[1]).join("\n")}\n`}).join("\n");}
+function summary(){
+ const {g,avg}=stats(),n=state.qs.length;
+ const msg=avg>=75?"Strong. You sound ready.":avg>=50?"Getting there. Add numbers and structure.":"A good start. Practise the same questions again.";
+ const hab=HAB.map(([k,t])=>[t,state.fbs.filter(f=>f.checks.some(c=>!c[0]&&c[1].startsWith(k))).length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).slice(0,3);
+ return `<div id="report"><h1>${avg}<span style="font-size:1.2rem;color:var(--mute);font-weight:400"> / 100</span></h1>
+ <p class="lead">${PROS[state.pro].label} interview · ${CTY[ctx.country].n} · ${new Date().toLocaleDateString()}. ${msg}</p>
+ <div class="chips"><span>${g.Strong} strong</span><span>${g.Fair} fair</span><span>${g["Needs work"]} needs work</span><span>${g.Skipped} skipped</span></div>
+ ${hab.length?`<div class="card"><h2>Fix these first</h2><ul class="chk">${hab.map(h=>`<li class="no">${h[0]} <small>(${h[1]} of ${n} answers)</small></li>`).join("")}</ul></div>`:""}
+ <h2>Transcript</h2>${state.qs.map((q,i)=>{const f=state.fbs[i],gr=grade(f);return `<div class="rq"><span class="tg ${gr[1]}">${gr[0]} · ${f.score}/100</span><h3 style="margin:8px 0">Q${i+1}. ${esc(q.q)}</h3><div class="ans">${esc(state.answers[i]||"(skipped)")}</div><ul class="chk">${f.checks.map(c=>`<li class="${c[0]?"ok":"no"}">${esc(c[1])}</li>`).join("")}</ul></div>`}).join("")}</div>
+ <div class="row"><button class="btn" id="pdf">Download PDF report</button><button class="ghost" id="txt">Download transcript (.txt)</button><button class="ghost" id="again">Practise again</button><button class="ghost" id="home">Choose another profession</button></div>`;
+}
+
+// ---------- CV module ----------
+const Y=new Date().getFullYear();
+const CTY={
+ ch:{n:"Switzerland",l:"de",f:"Lebenslauf",photo:1,dob:1,r:["Maximum 2 pages, newest job first","A professional photo is common","Include date of birth, nationality and permit type","Attach diplomas and work references (Arbeitszeugnisse)","Use the Swiss job title where one exists"]},
+ de:{n:"Germany",l:"de",f:"Lebenslauf",photo:1,dob:1,r:["Table-style CV, 1–2 pages, newest job first","A photo is common but optional","Sign and date the last page","Attach certificates and references","Show how your qualification compares to the German one"]},
+ uk:{n:"United Kingdom",l:"en",f:"CV",photo:0,dob:0,r:["Maximum 2 pages","No photo, birth date or marital status","Open with a 3-line personal statement","State your right to work","List achievements with numbers"]},
+ us:{n:"United States",l:"en",f:"Résumé",photo:0,dob:0,r:["One page where possible","No photo, age or marital status","Start bullets with action verbs and show results","Leave out “references available”","Mention work authorisation only if asked"]},
+ ca:{n:"Canada",l:"en",f:"Résumé",photo:0,dob:0,r:["1–2 pages, newest job first","No photo, birth date or marital status","Show Canadian equivalents for your credentials","Quantify results in each role","Add volunteer work if it fills a gap"]}
+};
+const LBL={de:{p:"Profil",e:"Berufserfahrung",d:"Ausbildung",s:"Kenntnisse",g:"Sprachen"},en:{p:"Profile",e:"Experience",d:"Education",s:"Skills",g:"Languages"}};
+const TITLES={nurse:{de:"Pflegefachperson",en:"Registered Nurse"},teacher:{de:"Lehrperson",en:"Teacher"},civil:{de:"Bauingenieur/in",en:"Civil Engineer"},software:{de:"Softwareentwickler/in",en:"Software Engineer"},doctor:{de:"Ärztin / Arzt",en:"Physician"},electrician:{de:"Elektroinstallateur/in",en:"Electrician"},accountant:{de:"Buchhalter/in",en:"Accountant"},chef:{de:"Koch / Köchin",en:"Chef"},driver:{de:"Berufskraftfahrer/in",en:"Professional Driver"},pharmacist:{de:"Apotheker/in",en:"Pharmacist"},care:{de:"Fachperson Betreuung",en:"Care Assistant"},sales:{de:"Verkaufsberater/in",en:"Sales Associate"},construction:{de:"Bauarbeiter/in",en:"Construction Worker"}};
+const PKW={nurse:/nurs|infirm|enfermer|pflege/i,teacher:/teach|lectur|enseign|lehrer|profesor/i,civil:/civil eng|structural|ingeni\w* civil|bauing/i,software:/software|developer|programmer|full.?stack|backend|frontend/i,doctor:/physician|\bdoctor\b|surgeon|médecin|\barzt|ärztin/i,electrician:/electrician|électricien|elektriker/i,accountant:/accountant|bookkeep|auditor|buchhalt|comptab/i,chef:/\bchef\b|\bcook\b|cuisini|\bkoch/i,driver:/driver|trucker|chauffeur|fahrer/i,pharmacist:/pharmac|apothek/i,care:/care ?worker|care assistant|caregiver|betreu/i,sales:/sales|retail|cashier|verkäuf|shop assistant/i,construction:/construction|mason|builder|bauarbeit|labou?rer/i};
+const REASON={reloc:"Relocation",lang:"Language courses",family:"Family care",study:"Retraining",asylum:"Relocation process"};
+const SAY=(k,a,b,c)=>({reloc:`From ${a} to ${b} I relocated to ${c} and settled my family.`,lang:`From ${a} to ${b} I completed language courses to prepare for work in ${c}.`,family:`From ${a} to ${b} I cared for my family. I am now fully available for work.`,study:`From ${a} to ${b} I retrained and updated my skills.`,asylum:`From ${a} to ${b} I was in the relocation process. I used the time to learn the language and I am now ready to work.`})[k];
+const SEC={exp:/^(work )?(experience|employment|berufserfahrung|expérience|experiencia|career)/i,edu:/^(education|ausbildung|formation|educaci|studies|qualification)/i,skills:/^(skills|kenntnisse|compétences|competencias|computer)/i,lang:/^(languages|sprachen|langues|idiomas)/i};
+const RNG=/((?:19|20)\d\d)\s*(?:-|–|—|to|bis|until)\s*((?:19|20)\d\d|present|current|heute|now|today)/i;
+function analyse(text){
+ const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ const email=(text.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[""])[0],phone=(text.match(/\+?\d[\d\s().-]{8,}\d/)||[""])[0];
+ const name=lines.find(l=>l.length<40&&!/@|\d/.test(l))||"";
+ let cur="head";const sec={head:[],exp:[],edu:[],skills:[],lang:[]};
+ for(const l of lines){const h=Object.keys(SEC).find(k=>SEC[k].test(l)&&l.length<40);if(h){cur=h;continue;}sec[cur].push(l.replace(/^[•\-*·]\s*/,""));}
+ const src=sec.exp.length?sec.exp:lines,entries=[],ranges=[];let c=null;
+ for(const l of src){const m=l.match(RNG);if(m){const e=/\d/.test(m[2])?+m[2]:Y;ranges.push([+m[1],e]);c={d:`${m[1]} – ${/\d/.test(m[2])?m[2]:"Present"}`,h:l.replace(RNG,"").replace(/^[\s|,:\-–—()]+|[\s|,:\-–—()]+$/g,""),b:[]};entries.push(c);}else if(c)c.b.push(l.replace(/^[•\-*·]\s*/,""));}
+ entries.forEach(e=>{if(!e.h&&e.b.length)e.h=e.b.shift();});
+ ranges.sort((x,y)=>x[0]-y[0]);let end=null,years=0;const gaps=[];
+ for(const [s0,e] of ranges){if(end!==null&&s0-end>1)gaps.push([end,s0]);years+=Math.max(0,e-Math.max(s0,end??s0));end=Math.max(end??e,e);}
+ if(end!==null&&Y-end>1)gaps.push([end,Y]);
+ let best=null,bn=0;for(const k in PKW){const n=(text.match(new RegExp(PKW[k].source,"gi"))||[]).length;if(n>bn){bn=n;best=k;}}
+ return{name,email,phone,sec,entries,years,gaps,pro:best};
+}
+function cvDoc(a){
+ const C=CTY[ctx.country],L=LBL[C.l],t=a.pro?TITLES[a.pro][C.l]:"";
+ const prof=C.l==="de"?`${t||"Fachperson"} mit ${a.years||"mehreren"} Jahren Berufserfahrung. Ich suche eine Stelle in ${C.n}.`:`${t||"Professional"} with ${a.years||"several"} years of experience. Seeking a position in ${C.n}.`;
+ const li=r=>r.length?`<ul>${r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+ return `<div class="paper" id="cvout">${C.photo?`<div class="ph">Photo</div>`:""}<h3>${esc(a.name||"Your name")}</h3><div class="ct">${[a.email,a.phone].filter(Boolean).map(esc).join(" · ")}</div>${C.dob?`<div class="ct">Date of birth: ____ · Nationality: ____ · Permit: ____</div>`:""}
+ <h4>${L.p}</h4><p>${esc(prof)}</p><h4>${L.e}</h4>${a.entries.map(e=>`<div class="job"><b>${esc(e.h||"Role")}</b>${a.pro&&PKW[a.pro].test(e.h)?` <em>→ ${esc(TITLES[a.pro][C.l])}</em>`:""}<span>${e.d}</span>${li(e.b)}</div>`).join("")||"<p>No dated roles found. Check the dates in your CV.</p>"}
+ ${a.sec.edu.length?`<h4>${L.d}</h4>${li(a.sec.edu)}`:""}${a.sec.skills.length?`<h4>${L.s}</h4>${li(a.sec.skills)}`:""}${a.sec.lang.length?`<h4>${L.g}</h4>${li(a.sec.lang)}`:""}</div>`;
+}
+function gapCard(a,C){return `<div class="card"><h2>Explaining career gaps</h2>${a.gaps.length?a.gaps.map((g,i)=>{const r=ctx.gap[i]||"reloc";return `<div class="gap"><b>${g[0]} – ${g[1]}</b><div class="chips">${Object.entries(REASON).map(([k,v])=>`<button class="ghost ${k===r?"on":""}" data-gap="${i}" data-r="${k}">${v}</button>`).join("")}</div><p class="say">“${SAY(r,g[0],g[1],C.n)}”</p></div>`}).join("")+`<p class="hint">Say it in two sentences, then move on to what you can do now.</p>`:"<p>No gaps longer than a year were found in the dates.</p>"}</div>`}
+function cvView(){
+ const a=ctx.a,C=CTY[ctx.country];
+ const hero=`<h1>Your CV, in the format employers here expect.</h1><p class="lead">Pick the country you want to work in and upload your CV. You get it rewritten in the local format, with local job titles and a script for any gap.</p>`;
+ const up=`<div class="card"><h2>Where do you want to work?</h2><select id="country" aria-label="Country">${Object.entries(CTY).map(([k,c])=>`<option value="${k}" ${k===ctx.country?"selected":""}>${c.n}</option>`).join("")}</select><h2 style="margin-top:20px">Upload your CV</h2><label class="drop" id="drop" for="file"><b>Drop your CV here or click to choose</b><span>PDF, Word (.docx) or text. The file stays in your browser.</span></label><input id="file" type="file" accept=".pdf,.docx,.txt" hidden><details><summary>Or paste the text</summary><textarea id="paste" placeholder="Paste your CV text here"></textarea><div class="row"><button class="btn" id="usepaste">Convert</button></div></details>${ctx.err?`<p class="err">${esc(ctx.err)}</p>`:""}</div>`;
+ if(!a)return hero+up;
+ return hero+up+`<div class="chips"><span>${a.pro?TITLES[a.pro].en:"Profession not detected"}</span><span>${a.years} years of experience found</span><span>${a.gaps.length} gap${a.gaps.length===1?"":"s"}</span></div>
+ <div class="cols"><div><h2>Before</h2><pre class="raw">${esc(ctx.text.slice(0,3000))}</pre></div><div><h2>After · ${C.f} for ${C.n}</h2>${cvDoc(a)}<div class="row"><button class="btn" id="print">Save as PDF</button></div></div></div>
+ <div class="card"><h2>Format rules in ${C.n}</h2><ul class="chk">${C.r.map(x=>`<li class="ok">${x}</li>`).join("")}</ul></div>${gapCard(a,C)}
+ <div class="card go"><h2>Next: practise the interview</h2><p>${a.pro?`Questions for a ${PROS[a.pro].label.toLowerCase()} in ${C.n}, plus how to explain your move.`:"Choose your profession and practise answering."}</p><button class="btn" id="goint">Start the mock interview</button></div>`;
+}
+function process(t){ctx.text=t;ctx.err="";ctx.gap={};ctx.a=analyse(t);ctx.pro=ctx.a.pro;render();}
+async function handleFile(f){
+ try{const x=f.name.split(".").pop().toLowerCase();let t="";
+  if(x==="pdf"){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const d=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+   for(let i=1;i<=d.numPages;i++){const c=await(await d.getPage(i)).getTextContent();let last=null,line="";for(const it of c.items){const y=Math.round(it.transform[5]);if(last!==null&&Math.abs(y-last)>3){t+=line.trim()+"\n";line="";}line+=it.str+" ";last=y;}t+=line.trim()+"\n";}}
+  else if(x==="docx")t=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;
+  else t=await f.text();
+  if(t.trim().length<30)throw 0;process(t);
+ }catch(e){ctx.err="Could not read text from this file. If it is a scanned PDF, paste the text instead.";render();}
+}
+document.addEventListener("change",e=>{if(e.target.id==="file"&&e.target.files[0])handleFile(e.target.files[0]);if(e.target.id==="country"){ctx.country=e.target.value;render();}});
+document.addEventListener("dragover",e=>{if(e.target.closest("#drop")){e.preventDefault();e.target.closest("#drop").classList.add("over");}});
+document.addEventListener("drop",e=>{if(e.target.closest("#drop")){e.preventDefault();if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);}});
+
+// ---------- Events ----------
+function start(key){
+  const kw=[...new Set(PROS[key].qs.flatMap(q=>q.kw))];
+  const pool=[...PROS[key].qs,...QS[key].split("|").map(q=>({q,hint:"Use one real example: what happened, what you did and the result.",kw}))];
+  const role=shuffle(pool).slice(0,8);
+  state={view:"q",pro:key,qs:[...role,...CORE],i:0,answers:[],scores:[],fbs:[],fb:null};
+  render();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.view){state={view:t.dataset.view};return render();}
+  if(t.dataset.gap){ctx.gap[+t.dataset.gap]=t.dataset.r;return render();}
+  if(t.id==="usepaste"){const v=$("#paste").value;if(v.trim().length<30){ctx.err="Paste more text first.";return render();}return process(v);}
+  if(t.id==="print")return window.print();
+  if(t.id==="goint"){if(ctx.pro)return start(ctx.pro);state={view:"home"};return render();}
+  if(t.dataset.pro)return start(t.dataset.pro);
+  if(t.id==="home"){state={view:"home"};return render();}
+  if(t.id==="again")return start(state.pro);
+  if(t.id==="check"){
+    const v=$("#ans").value;
+    if(v.trim().split(/\s+/).length<5){alert("Write at least a short answer first.");return;}
+    const q=state.qs[state.i];
+    state.answers[state.i]=v;
+    state.fb=evaluate(v,q,!!q.core);
+    state.scores[state.i]=state.fb.score;state.fbs[state.i]=state.fb;
+    return render();
+  }
+  if(t.id==="skip"){state.answers[state.i]="";state.fb={score:0,skipped:1,checks:[[0,"Skipped. Practise this one again later."]],tips:[]};state.scores[state.i]=0;state.fbs[state.i]=state.fb;return render();}
+  if(t.id==="pdf"){document.body.classList.add("pr-rep");window.print();document.body.classList.remove("pr-rep");return;}
+  if(t.id==="txt"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([transcript()],{type:"text/plain"}));a.download="interview-transcript.txt";a.click();return;}
+  if(t.id==="retry"){state.fb=null;return render();}
+  if(t.id==="next"){
+    state.fb=null;state.i++;
+    if(state.i>=state.qs.length)state.view="sum";
+    return render();
+  }
+});
+render();
+</script>
+</body>
+</html>
